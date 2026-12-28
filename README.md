@@ -14,7 +14,7 @@ The paper also proves:
 
 Kalai's conjecture for all centrally symmetric polytopes remains open.
 
-- The paper: [PDF](paper/main.pdf), [source](paper/main.tex)
+- The paper: [PDF](paper/main.pdf), [source](paper/main.tex), [Hexagon 2612.10275](https://hexagonmath.org/2612.10275), [interactive page](https://onlytheorems.com/paper/central-sections)
 - Tests: [sections.py](check/sections.py), [complexes.py](check/complexes.py), with their [output](check/output.txt)
 
 ## Check it yourself
