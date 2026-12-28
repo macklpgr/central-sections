@@ -1,0 +1,20 @@
+Formulas after Theorem 2: D <= 11
+Symmetric simplicial polytopes of dimension 3 to 6
+  sections        1578
+  transverse      907
+  through_vertex  913
+  not_simplicial  383
+  all_facets      418
+  crosspolytopes  471
+  direct          362
+Fixed line: 60 polytopes, 182 sections with an orbit inside a face
+Section of the 5-simplex, two-dimensional fixed space: [8, 12, 6]
+PASS
+Complexes with a free involution, d <= 5
+  images            815
+  altered           216
+  no_class          594
+  surfaces          20
+  with_2d_vertices  238
+  not_pure          19
+PASS

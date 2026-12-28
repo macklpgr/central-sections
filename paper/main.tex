@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Faces of central sections of simplicial polytopes},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Face numbers of centrally symmetric polytopes},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Faces of central sections}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.065}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dto}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Faces of central sections\\of simplicial polytopes\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+We show that every $d$-dimensional central section of a centrally symmetric
+simplicial polytope has at least as many faces of each dimension as the
+$d$-dimensional cross-polytope. So Kalai's conjectured bound of $3^d$ nonempty
+faces holds for these sections and, by polarity, for linear images of centrally
+symmetric simple polytopes. The section may pass through vertices and contain faces.
+For transverse sections we prove a sharper bound for the total number of faces, which
+depends on the dimension of the ambient polytope and is attained by all transverse
+central sections of the cross-polytope. The proof sends the boundary of the section to a
+simplicial complex with a free involution and no more faces of any dimension. We then
+show that a simplicial complex with a free involution has at least the face
+numbers of the $d$-dimensional cross-polytope if the $(d-1)$st power of the
+characteristic class of the quotient map is nonzero modulo two.\par\endgroup
+
+\section{Results}
+Let $f_i(P)$ be the number of $i$-dimensional faces of a convex polytope $P$, and let
+$N(P)$ be the number of all its nonempty faces, including $P$. If $P$ is centrally
+symmetric we place its centre at the origin. A \emph{central section} of a polytope is
+its intersection with a linear subspace.
+
+\begin{theorem}\label{t:main}
+Let $T$ be a centrally symmetric simplicial polytope and let $P$ be a central section of
+$T$ of dimension $d\ge1$. Then
+\begin{equation}\label{e:cross}
+              f_{j-1}(P)\ \ge\ 2^j\binom dj\qquad(1\le j\le d).
+\end{equation}
+Consequently $N(P)\ge3^d$, with equality only if $P$ is a cross-polytope.
+Dually, every $d$-dimensional linear image $Q$ of a centrally symmetric simple polytope
+satisfies $f_i(Q)\ge2^{d-i}\binom di$ for $0\le i<d$, and $N(Q)\ge3^d$ with equality
+only if $Q$ is a parallelepiped.
+\end{theorem}
+
+Here a cross-polytope is any image of $\operatorname{conv}\{\pm e_1,\dots,\pm e_d\}$ under
+an invertible linear map. The numbers in \eqref{e:cross} are its face numbers. The dual
+statement follows because the polar of a linear image is a central section of the polar.
+If $N(P)=3^d$ then $P$ has $2d$ vertices, and these $d$ antipodal pairs span a space of
+dimension $d$, so $P$ is a cross-polytope.
+
+Kalai \cite{Kalai} conjectured that $N(P)\ge3^d$ for every centrally symmetric
+$d$-polytope. This is known for $d\le4$ \cite{SWZ}, for $d=5$
+\cite{Kitamura,DLF}, for simplicial and simple polytopes \cite{Stanley}, for
+unconditional and locally anti-blocking polytopes \cite{CP,SW}, and for some further
+families. When $P=T$, Theorem~\ref{t:main} follows from Stanley's stronger
+bound for the $h$-vector \cite{Stanley}. A section usually has faces that are not simplices:
+a hyperplane that separates two vertices of a tetrahedral facet from the other two cuts
+it in a quadrilateral. The restriction to simplicial $T$ cannot be dropped from
+\eqref{e:cross}, since the $d$-cube has only $2d$ facets. In fact the theorem shows that for
+$d\ge3$ the $d$-cube is not a central section of any centrally symmetric simplicial
+polytope, although every polytope is a section of a simplex.
+
+If $T$ is a cross-polytope, then $P$ is the polar of a zonotope, and the theorem is known.
+The bound $N(P)\ge3^d$ is easy in this case \cite[Remark~5]{SW}, and Billera, Ehrenborg and
+Readdy proved that the cube minimizes all flag numbers among zonotopes
+\cite[Corollary~7.6]{BER}. Wu and Peng \cite{WP} proved
+$N(P)\ge3^d$ for the central hyperplane sections of Hanner polytopes.
+
+A central section $P=T\cap L$, where $L$ has codimension $k$ in the span of $T$, is
+\emph{transverse} if $\dim(F\cap L)=\dim F-k$ for every proper face $F$ of $T$ whose
+relative interior meets $L$. The next bound compares $P$ with sections of a cross-polytope
+of the same ambient dimension.
+
+\begin{theorem}\label{t:trans}
+Let $T$ be a centrally symmetric simplicial $D$-polytope and let $P$ be a transverse central
+section of $T$ of dimension $d=D-k\ge1$. Then
+\begin{equation}\label{e:trans}
+ N(P)\ \ge\ 1+2\sum_{s=k+1}^D\binom Ds\sum_{i=k}^{s-1}\binom{s-1}i .
+\end{equation}
+Equality holds for every transverse central section of the $D$-dimensional cross-polytope.
+The right-hand side is larger than $3^d$ if $d>1$ and $k>0$.
+\end{theorem}
+
+For $k=1$ and $k=2$ the right-hand side is $3^D-2^{D+1}+2$ and $3^D-D\,2^D$. Its first values
+are as follows.
+\begin{center}\small
+\begin{tabular}{r|rrrrr}
+ & $k=0$ & $k=1$ & $k=2$ & $k=3$ & $k=4$\\\hline
+$d=2$ & 9 & 13 & 17 & 21 & 25\\
+$d=3$ & 27 & 51 & 83 & 123 & 171\\
+$d=4$ & 81 & 181 & 345 & 589 & 929
+\end{tabular}
+\end{center}
+So a transverse three-dimensional section of a centrally symmetric simplicial $5$-polytope has
+at least $83$ nonempty faces. Transversality is needed: a coordinate section of
+the $5$-dimensional cross-polytope has only $27$.
+
+If the section meets the interior of every facet, its number of faces grows with that of $T$.
+This needs no symmetry, and its proof is short.
+
+\begin{theorem}\label{t:lift}
+Let $T$ be a simplicial polytope of positive dimension and let $L$ be an affine subspace of codimension $k$ in the
+affine hull of $T$ that meets the relative interior of every facet of $T$. Then $P=T\cap L$
+satisfies
+\begin{equation}\label{e:lift}
+                     N(T)-1\ \le\ 3^k\,(N(P)-1).
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{t:main} follows from a bound for simplicial complexes. All
+complexes are finite, and the empty set counts as a simplex. An involution $\iota$ of a
+complex $\cK$ is \emph{free} if $\iota F\ne F$ for every nonempty simplex $F$. Then
+$F\cap\iota F=\varnothing$ for every simplex $F$, since this intersection is an invariant
+simplex, and $\iota$ acts freely on the realization $|\cK|$. Let
+$\omega\in H^1(|\cK|/\iota;\FF)$ be the characteristic class of the double covering
+$|\cK|\to|\cK|/\iota$.
+
+\begin{theorem}\label{t:simplicial}
+Let $\cK$ be a simplicial complex with a free involution and let $d\ge1$. If
+$\omega^{d-1}\ne0$, then
+\begin{equation}\label{e:simplicial}
+                f_{j-1}(\cK)\ \ge\ 2^j\binom dj
+                        \qquad(1\le j\le d).
+\end{equation}
+In particular this holds if there is a continuous equivariant map from a $(d-1)$-sphere
+with a free involution to $|\cK|$.
+\end{theorem}
+
+Here $\omega^0=1$, so for $d=1$ the hypothesis says that $\cK$ has a vertex. The
+last sentence follows from the first, since $\omega$ is natural and $\omega^{d-1}\neq0$ for the
+sphere. To see the latter, let $d\ge2$ and let $Y$ be the quotient of the sphere $S$. In the exact sequence
+\[
+ H^{i-1}(S)\to H^{i-1}(Y)\xrightarrow{\ \cup\,\omega\ }H^i(Y)
+\]
+of the double covering, with coefficients in $\FF$, the first map is zero for
+$1\le i\le d-1$: the group $H^{i-1}(S)$ vanishes for $i>1$, and for $i=1$ the map is multiplication
+by two. So $\omega^i\ne0$ for $i\le d-1$. We assume neither that $\cK$ is pure nor that it
+is Cohen--Macaulay, and it may have dimension larger than $d-1$. For
+Cohen--Macaulay complexes of dimension $d-1$ Stanley proved $h_i\ge\binom di$
+\cite{Stanley}, which implies \eqref{e:simplicial}.
+
+The case $j=d$ of \eqref{e:simplicial} is known. It is due to B\'ar\'any and Lov\'asz
+\cite{BL} for spheres, and to Avvakumov and Karasev \cite{AK} for all simplicial sets with a
+free action of a finite group and a Borsuk--Ulam property. Their proof changes the signs of a
+generic equivariant map at random. We use random signs in the same way, but the smaller values
+of $j$ need another ingredient. We know of no earlier proof of Theorem~\ref{t:main}, or of
+Theorem~\ref{t:simplicial} for $1<j<d$.
+
+Section~\ref{s:image} constructs the simplicial complex for Theorem~\ref{t:main}.
+Sections~\ref{s:flags} and~\ref{s:ring} prove Theorem~\ref{t:simplicial}. A parity count of
+alternating flags, which is a form of Fan's theorem \cite{Fan,PS}, becomes a nonsingular pairing
+in the face ring over a field of characteristic two. The pairing uses the degree map of a
+simplicial cycle \cite{Lee,APP}. Sections~\ref{s:trans} and~\ref{s:lift} prove
+Theorems~\ref{t:trans} and~\ref{t:lift}, and Section~\ref{s:line} extends
+Theorem~\ref{t:main} to involutions with a fixed line.
+
+\section{A simplicial image of the boundary}\label{s:image}
+Let $T$ be a simplicial polytope and let $L$ be an affine subspace of its affine hull that
+meets the interior of $T$. Let $L$ have codimension $k$ and choose an affine map from the affine
+hull of $T$ onto $\R^k$ with zero set $L$, linear if $L$ is linear. Let $\ell_v\in\R^k$ be the image of a vertex $v$
+of $T$; we call it the \emph{label} of $v$. We identify a proper face of $T$ with its
+set of vertices. Call a set $A$ of vertices of a proper face \emph{balanced} if the labels of its
+elements satisfy a linear relation with all coefficients strictly positive. Equivalently, the
+cone generated by these labels is a linear space. The empty set is balanced. The \emph{nullity}
+of $A$ is $|A|-\dim\lin\{\ell_v:v\in A\}$.
+
+The nonempty balanced sets correspond bijectively to the nonempty proper faces of $P=T\cap L$.
+Indeed, a set $A$ is balanced if and only if the relative interior of the face $A$ meets $L$,
+as one sees from barycentric coordinates. In this case $A\cap L$ is a face of $P$ whose
+relative interior is the intersection of $L$ with the relative interior of $A$. Conversely let $G$ be a
+nonempty proper face of $P$ and let $x$ be a point in its relative interior. The smallest face $A$ of
+$T$ that contains $x$ is proper, and $G=A\cap L$. We call $A$ the \emph{carrier} of $G$. By the
+equations for the barycentric coordinates, the dimension of $A\cap L$ is one less than the
+nullity of $A$.
+
+The carriers of the vertices of $P$ are the minimal nonempty balanced sets. They have nullity one.
+The carrier of a vertex of $P$ is contained in $A$ if and only if the vertex lies on the face
+$A\cap L$.
+
+Now let $T$ be centrally symmetric and let $L$ be a linear subspace, so that $\ell_{-v}=-\ell_v$.
+Choose any linear order of the antipodal pairs of vertices of $T$. No proper face contains a
+pair, so this orders the vertices of every proper face. Send each vertex of $P$ to the
+first vertex of its carrier. For a balanced set $A$ let $W(A)\subseteq A$ be the set of images of the
+vertices of the face $A\cap L$. Then
+\begin{equation}\label{e:image}
+ W(A)=\bigl\{v\in A:-\ell_v\in\cone\{\ell_w:w\in A,\ w>v\}\bigr\},
+\end{equation}
+where the cone generated by the empty set is $\{0\}$. Indeed, if $v$ is the first vertex of a
+minimal balanced set $C\subseteq A$, then the relation on $C$ shows that $v$ belongs to the
+right-hand side. Conversely write $-\ell_v$ as a nonnegative combination of labels of later
+vertices with the smallest possible support $E$. The labels of $E$ are linearly independent, since a
+relation between them could be used to remove an element from the support. So $E\cup\{v\}$ is
+balanced of nullity one. Up to scaling it has only one relation, whose coefficients are all
+positive, so it is a minimal balanced set. Its first element is $v$.
+
+\begin{lemma}\label{l:subset}
+Let $A$ be balanced. For every $B\subseteq W(A)$ there is a balanced set $C\subseteq A$ with
+$W(C)=B$ and nullity $|B|$.
+\end{lemma}
+\begin{proof}
+We process the elements of $B$ in descending order, starting with $C=\varnothing$. Suppose that $v$ is
+the next element. All elements of the current set $C$ are later than $v$. Let $U$ be the linear
+span of the labels of $C$. Since $C$ is balanced, $U$ is also the cone generated by them. By
+\eqref{e:image} there is a set $E$ of elements of $A\setminus C$ later than $v$ with
+\[
+                   -\ell_v\in U+\cone\{\ell_w:w\in E\}.
+\]
+Choose $E$ minimal under inclusion. As before, the labels of $E$ are linearly independent modulo $U$,
+and $-\ell_v$ is a combination of them modulo $U$ with strictly positive coefficients. So there is
+a relation on $C\cup E\cup\{v\}$ with nonnegative coefficients that are positive on $E\cup\{v\}$.
+Adding a strictly positive relation on $C$ we see that $C'=C\cup E\cup\{v\}$ is balanced. Its rank
+exceeds that of $C$ by $|E|$, so its nullity is one larger.
+
+We claim that $W(C')=W(C)\cup\{v\}$. Clearly $v\in W(C')$ and $W(C)\subseteq W(C')$. If
+$w\in E$, then a representation of $-\ell_w$ by labels of later elements of $C'$ does not
+use $v$, and it contradicts the independence of the labels of $E$ modulo $U$. If $w\in C$, then a
+representation of $-\ell_w\in U$ by labels of later elements does not use $v$ and, again by
+independence modulo $U$, uses no element of $E$ with a nonzero coefficient. So $w\in W(C)$. This
+proves the claim. After the last step $W(C)=B$.
+\end{proof}
+
+By the lemma the sets $W(A)$, where $A$ runs over all balanced sets, form a simplicial complex $\cK$.
+A simplex of $\cK$ with $j\geq1$ elements is $W(C)$ for some balanced $C$ of nullity $j$, that is, for a
+$(j-1)$-dimensional face of $P$. Different simplices belong to different faces, so
+$f_{j-1}(\cK)\le f_{j-1}(P)$ for all $j\ge1$. Each simplex of $\cK$ is a face of $T$, so the involution
+$v\mapsto-v$ is free on $\cK$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main} from Theorem~\ref{t:simplicial}]
+For each nonempty proper face $G$ of $P$ choose an element of $W(A)$, where $A$ is the carrier of
+$G$, and make opposite choices for $G$ and $-G$. If $G\subseteq G'$, then the carriers
+satisfy $A\subseteq A'$ and hence $W(A)\subseteq W(A')$. So the choices for the faces in a chain lie in
+a common simplex of $\cK$, and they define an equivariant simplicial map from the barycentric
+subdivision of $\partial P$ to $\cK$. The boundary $\partial P$ is a $(d-1)$-sphere on which $-1$ acts
+freely. Theorem~\ref{t:simplicial} gives
+$f_{j-1}(P)\ge f_{j-1}(\cK)\ge2^j\binom dj$.
+\end{proof}
+
+\section{Alternating flags}\label{s:flags}
+In this and the next section $\cK$ is a complex with a free involution $\iota$, $d\ge1$ and
+$\omega^{d-1}\ne0$. Restriction to the $(d-1)$-skeleton is injective on $H^{d-1}$, so we may
+and do assume that $\dim\cK\le d-1$.
+
+The orbits of nonempty simplices of $\cK$ are the cells of a regular cell complex with underlying space
+$|\cK|/\iota$. Since $\omega^{d-1}\ne0$, there is a cellular $(d-1)$-cycle $\zeta$ on it over
+$\FF$ with $\langle\omega^{d-1},\zeta\rangle=1$. For a simplex $F$ of $\cK$ with $d$ elements let
+$z_F\in\FF$ be the coefficient of $\zeta$ at the orbit of $F$. Then $z_{\iota F}=z_F$, and
+$z=\sum_Fz_FF$ is a cycle of $\cK$, the transfer of $\zeta$. For every simplex $H$ with $d-1$ elements
+this says that
+\begin{equation}\label{e:cycle}
+                         \sum_{F\supset H}z_F=0 .
+\end{equation}
+For $d=1$ this is also true with $H=\varnothing$, since $z$ consists of whole orbits.
+
+Choose a \emph{sign} $\sigma(F)\in\{0,1\}$ for every nonempty simplex $F$ of $\cK$, such that
+$\sigma(\iota F)=1-\sigma(F)$. A \emph{complete flag} ending at $F$ is a chain
+$F_1\subset F_2\subset\dots\subset F_m=F$ of simplices with $|F_i|=i$. It is
+\emph{alternating} if $\sigma(F_i)\ne\sigma(F_{i+1})$ for all $i$. Let $a(F)\in\FF$ be the
+number of alternating complete flags ending at $F$, modulo two. If $F$ is a vertex, then $a(F)=1$.
+
+\begin{lemma}\label{l:parity}
+For every choice of signs, $\displaystyle\sum_{|F|=d} z_F\,\sigma(F)\,a(F)=1$ in $\FF$.
+\end{lemma}
+\begin{proof}
+Let $Y$ be the barycentric subdivision of $\cK$ modulo $\iota$. Its simplices are the orbits of
+chains of nonempty simplices of $\cK$, and its vertices are ordered along each chain by inclusion.
+For an edge of $Y$ represented by the chain $H\subset H'$ put $c(H\subset H')=\sigma(H)+\sigma(H')\in\FF$.
+This does not depend on the representative. The cochain $c$ is a cocycle, because its pullback to
+$\cK$ is the coboundary of $\sigma$. The sum of $c$ along a closed path of $Y$ is the change of $\sigma$
+along a lift of the path, so it is zero if and only if the lift is closed. Hence $c$ represents
+$\omega$. By the Alexander--Whitney formula $\omega^{d-1}$ is represented by the cochain
+that takes the value
+\[
+      \prod_{i=1}^{d-1}\bigl(\sigma(H_{i-1})+\sigma(H_i)\bigr)
+\]
+on the chain $H_0\subset\dots\subset H_{d-1}$. This is $1$ exactly if the signs alternate along
+the chain. The subdivision of $\zeta$ is the sum over all orbits of complete flags ending at simplices with $d$ elements,
+with coefficient $z_F$ for a flag ending at $F$. So $\langle\omega^{d-1},\zeta\rangle=1$ is the sum of $z_F$ over the
+orbits of alternating complete flags. Each orbit contains exactly one flag whose last
+simplex has sign $1$.
+\end{proof}
+
+If $\cK$ is a sphere, this is Fan's theorem \cite{Fan} for the barycentric subdivision, where the barycentre of $F$ has the label
+$\pm|F|$ with sign given by $\sigma(F)$.
+
+\section{Polynomials from alternating flags}\label{s:ring}
+Let $\kk$ be an infinite field of characteristic two. Choose vectors $p_v\in\kk^d$, one for each
+vertex $v$ of $\cK$, with $p_{\iota v}=p_v$ and such that $\{p_v:v\in F\}$ is linearly independent
+for every simplex $F$. This is possible because the vertices of $F$ lie in different orbits and $|F|\le d$: one can take
+$p_v=(1,t_v,\dots,t_v^{d-1})$ with a different $t_v\in\kk$ for each orbit.
+
+Let $R$ be the face ring of $\cK$ over $\kk$, that is, the polynomial ring in variables $x_v$ modulo all
+monomials whose support is not a simplex. The involution acts on $R$. Put
+\[
+       \theta_i=\sum_v p_{v,i}\,x_v\quad(1\le i\le d),\qquad
+       \nu=1+\iota .
+\]
+The $\theta_i$ are invariant, so $\nu$ commutes with multiplication by $\theta_i$, and $\nu^2=0$. On elements
+without constant term let $s$ be the linear map that keeps the monomials whose support has sign $1$ and
+sends the others to zero. If $f$ is invariant and has no constant term, then $\nu sf=f$.
+
+For $I\subseteq[d]=\{1,\dots,d\}$ define $u_\varnothing=1$ and, if $I\ne\varnothing$,
+\begin{equation}\label{e:rec}
+             b_I=\sum_{i\in I}\theta_i u_{I\setminus\{i\}},
+             \qquad u_I=s(b_I).
+\end{equation}
+Both have degree $|I|$. We claim that $\nu b_I=0$ and $\nu u_I=b_I$ for $I\ne\varnothing$. If $|I|=1$, then
+$b_I=\theta_i$ is invariant. If $|I|\ge2$, then by induction
+$\nu b_I=\sum_{i\in I}\theta_ib_{I\setminus\{i\}}$, and this is zero since every product
+$\theta_i\theta_ju_{I\setminus\{i,j\}}$ occurs twice. So $b_I$ is invariant, and $\nu u_I=\nu s(b_I)=b_I$.
+
+Let $P_{I,F}$ be the matrix with rows $i\in I$, columns $v\in F$ and entries $p_{v,i}$, and let
+$x_F=\prod_{v\in F}x_v$. Then
+\begin{equation}\label{e:det}
+       b_I=\sum_{|F|=|I|} a(F)\det(P_{I,F})\,x_F ,
+\end{equation}
+where the order of the columns does not matter in characteristic two. For $|I|=1$ this is the definition of $\theta_i$.
+Let $|I|\ge2$, and consider the coefficient of $b_I$ at a monomial $m$ with support $F$. Since
+$\sum_{i\in I}\theta_ib_{I\setminus\{i\}}=0$, the coefficient does not change if we replace
+$u_{I\setminus\{i\}}=s(b_{I\setminus\{i\}})$ by
+$s(b_{I\setminus\{i\}})+\sigma(F)\,b_{I\setminus\{i\}}$ in \eqref{e:rec}. In this
+sum a monomial of $b_{I\setminus\{i\}}$ with support $G$ keeps its coefficient if $\sigma(G)\ne\sigma(F)$, and it disappears if
+$\sigma(G)=\sigma(F)$. So $m$ arises only as $m=x_vm'$ where the support $G$ of $m'$ is different from $F$. By
+induction $m'=x_G$ with $|G|=|I|-1$, so $m=x_F$ and $G=F\setminus\{v\}$ for some $v\in F$. The coefficient is
+\[
+  \sum_v a(F\setminus\{v\})
+     \sum_{i\in I}p_{v,i}\det(P_{I\setminus\{i\},F\setminus\{v\}})
+  =\det(P_{I,F})\sum_va(F\setminus\{v\})
+  =\det(P_{I,F})\,a(F),
+\]
+where $v$ runs over the elements of $F$ with $\sigma(F\setminus\{v\})\ne\sigma(F)$, by expansion of the
+determinant along the column of $v$.
+
+\begin{proposition}\label{p:free}
+If polynomials $q_I\in\kk[t_1,\dots,t_d]$, $I\subseteq[d]$, satisfy
+$\sum_I q_I(\theta_1,\dots,\theta_d)\,u_I=0$ in $R$, then $q_I=0$ for all $I$.
+\end{proposition}
+\begin{proof}
+Let $t=(t_1,\dots,t_d)$ be a vector of indeterminates. For $|F|=d$ let $P_F=P_{[d],F}$. For $h\in R$ let
+$h|_F$ be the polynomial in the variables $x_v$, $v\in F$, obtained by setting all other
+variables to zero. Define
+\[
+ \Lambda(h)=
+ \sum_{|F|=d} z_F\,
+     \frac{h|_F(P_F^{-1}t)}
+          {\det(P_F)\,\prod_{v\in F}(P_F^{-1}t)_v}\ \in\ \kk(t).
+\]
+This is the degree map of the cycle $z$, as in \cite[Theorem~11]{Lee} and \cite[Lemma~2.3]{APP}. We
+give the details, because the vectors $p_v$ are not in general position. The map
+$\Lambda$ is $\kk$-linear. Since $\theta_i|_F$ takes the value $t_i$ at $P_F^{-1}t$, we have
+$\Lambda(\theta_ih)=t_i\Lambda(h)$. Since $z_{\iota F}=z_F$ and $p_{\iota v}=p_v$, we have
+$\Lambda(\iota h)=\Lambda(h)$.
+
+\emph{The values of $\Lambda$ are polynomials.} By Cramer's rule, for $w\in F$ and $H=F\setminus\{w\}$,
+\[
+   \det(P_F)\,(P_F^{-1}t)_w=\det\bigl[p_v\ (v\in H),\ t\,\bigr]=:\lambda_H(t),
+\]
+a nonzero linear form that depends only on $H$. For fixed $F$ the $d$ forms $(P_F^{-1}t)_w$ are linearly
+independent, so each summand of $\Lambda(h)$ has only simple poles, along the hyperplanes $\lambda_{F\setminus\{w\}}=0$. Fix a
+hyperplane $X$ and consider the summands with a pole along $X$. Each belongs to a pair $H\subset F$ for which
+$\{\lambda_H=0\}=X$. The summand is
+\[
+     \frac{z_F}{\lambda_H(t)}\cdot\frac{h|_F(y)}{\prod_{v\in H}y_v},\qquad y=P_F^{-1}t .
+\]
+On $X$ we have $y_w=0$, and $(y_v)_{v\in H}$ are the coordinates of $t$ in the basis
+$(p_v)_{v\in H}$ of $X$. They are nonzero linear forms on $X$. So the restriction of the second factor to $X$ depends only on
+$H$ and $h$. By \eqref{e:cycle} the sum over all $F\supset H$ has no pole along $X$. Summing over all $H$ with
+$\{\lambda_H=0\}=X$, we see that $\Lambda(h)$ has no pole along $X$. For $d=1$ the same argument applies with
+$H=\varnothing$, $X=\{0\}$.
+
+If $h$ is homogeneous of degree $n$, then $\Lambda(h)$ is homogeneous of degree $n-d$. So it is zero for
+$n<d$ and an element of $\kk$ for $n=d$.
+
+\emph{The pairing.} In characteristic two
+\[
+               \nu(ab)=\nu(a)b+a\nu(b)+\nu(a)\nu(b)\qquad\text{and}\qquad\Lambda(\nu(h))=0 .
+\]
+Let $I,J\subseteq[d]$ with $|I|+|J|=d+1$. Both are nonempty. Apply this to $a=u_I$ and $b=u_J$. The last
+term is $b_Ib_J=\sum_{i\in I,\,j\in J}\theta_i\theta_ju_{I\setminus\{i\}}u_{J\setminus\{j\}}$, and $\Lambda$ vanishes on it because
+$u_{I\setminus\{i\}}u_{J\setminus\{j\}}$ has degree $d-1$. So
+\[
+  \sum_{i\in I}t_i\Lambda(u_{I\setminus\{i\}}u_J)=\sum_{i\in J}t_i\Lambda(u_Iu_{J\setminus\{i\}}).
+\]
+The values of $\Lambda$ in this formula are in $\kk$, and we may compare the coefficients of $t_i$.
+If $|I'|+|J|=d$ and some $i$ is in neither $I'$ nor $J$, we take $I=I'\cup\{i\}$ and obtain
+$\Lambda(u_{I'}u_J)=0$. If $I'$ and $J$ are complementary and $i\in J$, we take $I=I'\cup\{i\}$ and obtain
+$\Lambda(u_{I'}u_J)=\Lambda(u_{I'\cup\{i\}}u_{J\setminus\{i\}})$. Repeating this we get
+\[
+  \Lambda(u_{I'}u_J)=\Lambda(u_{[d]})=\sum_{|F|=d}z_F\,\sigma(F)\,a(F)=1
+\]
+by \eqref{e:det}, the definition of $\Lambda$ and Lemma~\ref{l:parity}. If $|I'|+|J|=d$ and $I'$, $J$ are not
+complementary, then some $i$ is in neither of them.
+
+So the matrix $(\Lambda(u_Iu_J))_{I,J\subseteq[d]}$ has the following form. Entries with $|I|+|J|<d$ are $0$, and
+entries with $|I|+|J|=d$ are $1$ if $J=[d]\setminus I$ and $0$ otherwise. Order the rows by increasing $|I|$ and the columns
+by decreasing $|J|$. The matrix is block triangular with permutation matrices as diagonal blocks, so it is invertible over $\kk[t]$. A
+relation $\sum_Iq_I(\theta)u_I=0$ gives $\sum_Iq_I(t)\Lambda(u_Iu_J)=0$ for all $J$. Hence $q_I=0$ for all $I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:simplicial}]
+Order the orbits of vertices of $\cK$. In each orbit give one vertex the sign $1$ and the other the sign $0$, at random, independently and
+with probability $\frac12$ for both choices. Let $\sigma(F)$ be the sign of the first vertex of $F$. Then
+$\sigma(\iota F)=1-\sigma(F)$. In an alternating complete flag $F_1\subset\dots\subset F_j=F$ the simplices $F_{i-1}$ and $F_i$ have
+different first vertices, so $F_{i-1}$ arises from $F_i$ by removing its first vertex. Hence there is at most one
+such flag ending at $F$, and there is one if and only if the signs of the vertices of $F$ alternate in the given order. A simplex $F$
+with $j$ elements therefore satisfies $a(F)=\sigma(F)=1$ with probability $2^{-j}$.
+
+Let $1\le j\le d$. By Proposition~\ref{p:free} the $\binom dj$ polynomials $u_I$ with $|I|=j$ are linearly independent over $\kk$. By
+\eqref{e:det} they are combinations of the monomials $x_F$ with $|F|=j$ and $a(F)=\sigma(F)=1$. So for every choice of
+signs there are at least $\binom dj$ such simplices. The expected number is $2^{-j}f_{j-1}(\cK)$, which proves \eqref{e:simplicial}.
+\end{proof}
+
+\section{Simplices that meet a transverse section}\label{s:trans}
+We use other signs in the same construction. Let $\cK$ be a complex with a free involution and $\omega^{D-1}\ne0$.
+Let $0\le k<D$ and give each vertex $v$ of $\cK$ a label $\ell_v\in\R^k$ such that
+$\ell_{\iota v}=-\ell_v$. Let $\cM$ be the set of nonempty simplices $F$ of $\cK$ for which $0$ is in the convex hull of
+$\{\ell_v:v\in F\}$.
+
+\begin{proposition}\label{p:weighted}
+For every real $y\ge0$,
+\begin{equation}\label{e:weighted}
+       \sum_{F\in\cM}y^{|F|}
+       \ \ge\ 2\sum_{s=k+1}^D\binom Ds y^s
+                                      \sum_{i=k}^{s-1}\binom{s-1}i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We may replace $\cK$ by its $(D-1)$-skeleton and use Sections~\ref{s:flags} and~\ref{s:ring} with $D$ in place of $d$.
+Let $F$ be a nonempty simplex that is not in $\cM$. Then there is a linear functional $\varphi$ on $\R^k$ that is positive on
+$\{\ell_v:v\in F\}$. Let $r(F)$ be the least $r\geq1$ for which there is such a functional that depends only on the first $r$ coordinates.
+Its coefficient at the $r$th coordinate is not zero. All such functionals have the same sign there, because otherwise a
+positive combination of two of them would depend only on the first $r-1$ coordinates. Let $\sigma(F)=1$ if the
+sign is positive and $\sigma(F)=0$ otherwise. Then $\sigma(\iota F)=1-\sigma(F)$. If $G\subseteq F$ is nonempty, then $G\notin\cM$ and
+$r(G)\le r(F)$, and $r(G)<r(F)$ if the signs of $G$ and $F$ are different. For the simplices in $\cM$ we choose
+arbitrary signs with $\sigma(\iota F)=1-\sigma(F)$.
+
+If $F\notin\cM$, then $r$ increases strictly along every alternating flag that ends at $F$, so the flag
+has at most $k$ members. Hence $a(F)=0$ if $|F|>k$ and $F\notin\cM$. By \eqref{e:det}, if $|I|>k$, then all
+monomials of $b_I$ have their support in $\cM$.
+
+Let $S=\kk[\theta_1,\dots,\theta_D]$ be a polynomial ring. For $0\le j\le D$ let $K_j$ be the free $S$-module with basis $e_I$, $|I|=j$, where $e_I$
+has degree $j$, and let
+\[
+             \partial e_I=\sum_{i\in I}\theta_i e_{I\setminus\{i\}} .
+\]
+By Proposition~\ref{p:free} the map $\bigoplus_jK_j\to R$, $e_I\mapsto u_I$, is injective. It sends $\partial e_I$ to $b_I$. So it embeds
+$\bigoplus_{j>k}\partial K_j$ in the space of all invariant elements of $R$ whose monomials have their support in
+$\cM$, since a simplex that contains an element of $\cM$ is in $\cM$. For a graded vector space $V$ write $H(V)=\sum_n\dim(V_n)\,t^n$. Monomials with a given
+support $F$ contribute $(t/(1-t))^{|F|}$ to the Hilbert series, and the involution has no fixed monomials of positive degree. So
+\[
+   \sum_{j>k}H(\partial K_j)\ \le\ \frac12\sum_{F\in\cM}\Bigl(\frac t{1-t}\Bigr)^{|F|}
+\]
+coefficientwise. To compute the left-hand side, give $e_I$ the multidegree $\sum_{i\in I}\varepsilon_i$ and $\theta_i$ the
+multidegree $\varepsilon_i$, where $\varepsilon_i$ is the $i$th unit vector. In a multidegree whose support is a set of $s>0$ indices,
+$K_j$ has a basis indexed by the $j$-subsets of this set, and
+$\partial$ is the boundary map of the augmented chain complex of a simplex with $s$ vertices. This complex is exact, so for $j\ge1$ the rank of
+$\partial$ on the $j$-subsets is $\binom{s-1}{j-1}$. There are $\binom Ds$ such supports, and therefore
+\[
+ H(\partial K_j)=\sum_{s\ge j}\binom Ds\binom{s-1}{j-1}
+                            \Bigl(\frac{t}{1-t}\Bigr)^s .
+\]
+We sum over $j>k$ and evaluate at $t=y/(1+y)$, where $0\le t<1$ and $t/(1-t)=y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:trans}]
+We apply the proposition to $\cK=\partial T$ with the labels of Section~\ref{s:image}. By transversality the labels of every nonempty
+balanced set span $\R^k$. We show that $\cM$ is the set of all nonempty balanced sets. A nonempty balanced set is in $\cM$. Conversely let
+$F\in\cM$, and let $C\subseteq F$ be a minimal nonempty subset whose labels have $0$ in their convex hull. Then $C$ is balanced, so its labels span
+$\R^k$ and $0$ is an interior point of their convex hull. Then $0$ is also an interior point of the convex hull of the labels of
+$F$, so it is a convex combination of all of them with positive coefficients, and $F$ is balanced. By Section~\ref{s:image},
+$N(P)=1+|\cM|$. With $y=1$ the proposition gives \eqref{e:trans}.
+
+Now let $T$ be a $D$-dimensional cross-polytope and let $P$ be a transverse central section. If $k=0$ then every nonempty proper face is in $\cM$, and both sides
+of \eqref{e:trans} are $3^D$. Let $k\ge1$. The labels of at most $k$ vertices from different antipodal pairs are linearly independent. Otherwise there is a
+relation between them, and after replacing some of the vertices by their antipodes all its nonzero coefficients are
+positive. This gives a balanced set with at most $k$ elements that satisfy a relation, so their labels do not span $\R^k$, a contradiction. Fix $s\ge1$ antipodal pairs. They give $2^s$ faces of $T$. Such a face is not in $\cM$ if and only
+if some linear functional is positive on all its labels. So these faces correspond to the regions of the arrangement of
+the $s$ hyperplanes $\{\varphi:\varphi(\ell_v)=0\}$ in the dual of $\R^k$. The normals of any $k$ or fewer of them are linearly independent, and
+the number of regions is $2\sum_{i=0}^{k-1}\binom{s-1}i$, as follows by induction from deletion of one hyperplane and restriction to
+it. Subtracting this number from $2^s$ leaves $2\sum_{i=k}^{s-1}\binom{s-1}i$ faces in $\cM$. Summation over $s$ and over the $\binom Ds$ choices
+gives equality in \eqref{e:trans}.
+
+Finally let $n(D,k)$ be the right-hand side of \eqref{e:trans}. We have $n(d,0)=1+\sum_{s\ge1}\binom ds2^s=3^d$. It remains to show that
+$n(D+1,k+1)\ge n(D,k)$, with strict inequality if $D-k>1$. For each nonempty finite set $A$ of integers let $\max A$ be its largest element. The number $(n(D,k)-1)/2$ counts the pairs
+$(A,B)$ with $\varnothing\ne A\subseteq[D]$, $B\subseteq A\setminus\{\max A\}$ and $|B|\ge k$. If $(A,B)$ is such a pair, then
+$(A\cup\{0\},B\cup\{0\})$ is a pair of the same kind for the set $\{0,1,\dots,D\}$ and $k+1$ in place of $k$. This is an injection. If $D-k>1$, then there is also a
+pair with $A\subseteq[D]$ and $|A|=k+2$, which is not in the image.
+\end{proof}
+
+\section{Sections that meet every facet}\label{s:lift}
+\begin{proof}[Proof of Theorem~\ref{t:lift}]
+The section $P$ is not contained in a proper face of $T$, because it meets the relative interiors of all facets. So $L$ meets the interior of
+$T$, and we can use the labels and balanced sets of Section~\ref{s:image}. The hypothesis says that every facet of $T$ is balanced. For each nonempty proper face
+$F$ of $T$ choose a balanced set $H(F)\supseteq F$ that is minimal under inclusion. There are
+$N(T)-1$ faces $F$ and $N(P)-1$ nonempty balanced sets. So it is enough to show that for a balanced
+set $H$ there are at most $3^k$ faces $F$ with $H(F)=H$.
+
+Let $H$ have $m$ elements, and let $r\le k$ be the rank of its labels. The cone
+\[
+      X=\Bigl\{x\in\R^H:\ x\ge0,\ \sum_{v\in H}x_v\ell_v=0\Bigr\}
+\]
+contains a vector with all coordinates positive, so its dimension is $m-r\ge1$. It is pointed, so it has at
+least $m-r$ facets $X_1,\dots,X_n$. If $m-r=1$ its only facet is $\{0\}$. Let $B_i$ be the set of all $v\in H$ for which $x_v=0$ on $X_i$. Every
+facet of $X$ is cut out by one of the inequalities $x_v\ge0$, so $B_i\ne\varnothing$. If $v\in B_i$, then $X_i$ is contained in the proper face
+$X\cap\{x_v=0\}$, so the two are equal. Hence the sets $B_i$ are pairwise disjoint.
+
+Let $H(F)=H$. We claim that $F$ meets every $B_i$. A point in the relative interior of $X_i$ is positive exactly on the coordinates
+in $H\setminus B_i$. So $H\setminus B_i$ is balanced. If $F$ did not meet $B_i$, then $F\subseteq H\setminus B_i$, against the
+minimality of $H$. (If $X_i=\{0\}$, then $B_i=H$ and the claim is trivial since $F\ne\varnothing$.)
+
+Put $b_i=|B_i|$. The number of subsets of $H$ that meet every $B_i$ is
+\[
+   2^{m-\sum b_i}\prod_{i=1}^n(2^{b_i}-1)\ \le\ 3^{m-\sum b_i}\prod_{i=1}^n3^{b_i-1}=3^{m-n}\le3^r\le3^k ,
+\]
+where we used $2^b-1\le3^{b-1}$ for $b\ge1$.
+\end{proof}
+
+If $T$ is centrally symmetric and $L$ is linear, then $N(T)\ge3^D$ and \eqref{e:lift} gives $N(P)>3^d$ again for $k\ge1$. The point of
+\eqref{e:lift} is that the bound becomes better when $T$ has more faces.
+
+\section{Involutions with a fixed line}\label{s:line}
+The construction of Section~\ref{s:image} used that no proper face contains an antipodal pair. A small number of such pairs can be allowed.
+
+\begin{theorem}\label{t:line}
+Let $T$ be a simplicial polytope with the origin in its interior, and let $\iota$ be a linear involution with $\iota T=T$ whose fixed space has
+dimension at most one. Let $L$ be a linear subspace of dimension $d\ge1$ on which $\iota$ acts as $-1$. Then $P=T\cap L$ satisfies \eqref{e:cross}.
+\end{theorem}
+\begin{proof}
+Note that $P=-P$. The involution acts on the vertices of $T$ and permutes the balanced sets, and the carrier of $-G$ is the image of the carrier of $G$ under
+$\iota$. Call an orbit $\{v,\iota v\}$ of vertices \emph{exceptional} if it is contained in a proper face of $T$; this includes the orbits with one element.
+The barycentre of an exceptional orbit is a fixed point of $\iota$ in the boundary of $T$, and the orbit is the vertex set of the smallest face that contains this point, because $T$ is
+simplicial. If the fixed space is $\{0\}$ there are no exceptional orbits. If it is a line, it meets the boundary in two points, so there are at most two exceptional orbits.
+No proper face contains two of them, since the segment between the two points contains the origin. So every proper face contains at most
+three exceptional vertices.
+
+Choose a linear order of the orbits in which the orbits that are not exceptional come first, and any order within the exceptional orbits. This orders the vertices of every proper face. Send a vertex of $P$ to the first vertex of its carrier if this vertex is
+not exceptional. If the carrier consists of exceptional vertices, send the vertex $x$ of $P$ to a new vertex $\hat x$. Put $\iota\hat x=\widehat{-x}$. For a balanced set
+$A$ let $W(A)$ be the set of images of the vertices of $A\cap L$. It never contains an orbit: for the vertices of $T$ in $W(A)$ this holds because
+they are not exceptional, and $\hat x$ and $\widehat{-x}$ cannot both occur because no proper face of $P$ contains $x$ and $-x$. As in Section~\ref{s:image}, a vertex $v\in A$ that is not exceptional belongs to $W(A)$ if and only
+if it satisfies the condition in \eqref{e:image}.
+
+We show that Lemma~\ref{l:subset} still holds. Let $B\subseteq W(A)$, and let $B_0$ be the set of all $\hat x\in B$. Let $A_0$ be the set of exceptional
+vertices of $A$. The points $x$ with $\hat x\in W(A)$ are the vertices of $A_0\cap L$. Since $A_0$ is a simplex with at most three vertices, $A_0\cap L$ is empty, a point, a segment or a
+triangle. So the points $x$ with $\hat x\in B_0$ are the vertices of a face of $A_0\cap L$ or there are none. Start with the carrier $C$ of this face, or with $C=\varnothing$. It has nullity $|B_0|$ and $W(C)=B_0$. Now process the
+elements of $B\setminus B_0$ in descending order as in the proof of Lemma~\ref{l:subset}. When $C$ is replaced by $C'=C\cup E\cup\{v\}$, the nullity increases by one, and the
+elements of $W(C')$ that are vertices of $T$ are those of $W(C)$ and $v$, by the same argument. A minimal balanced subset of $C'$ that consists of exceptional vertices does not
+contain $v$. It contains no element of $E$, because the labels of $E$ are independent modulo the span of the labels of $C$. So it is a subset of $C$, and $C'$ produces no new vertices $\hat x$.
+
+As before, the sets $W(A)$ form a complex with a free involution that has at most $f_{j-1}(P)$ simplices with $j\ge1$ elements, and there is an equivariant simplicial map from the barycentric subdivision of
+$\partial P$ to it. Theorem~\ref{t:simplicial} gives the result.
+\end{proof}
+
+A fixed space of dimension two is too large. Let $T$ be a $5$-simplex with its barycentre at the origin and let $\iota$ exchange the vertices in three pairs. The fixed space has dimension two. In
+barycentric coordinates the $(-1)$-eigenspace is the set where the two coordinates of each pair have the sum $\frac13$, so it meets $T$ in a three-dimensional cube. This has only six facets and violates
+\eqref{e:cross}, although it still has $27$ nonempty faces.
+
+\section{Computer checks}
+The proofs above do not depend on a computation. Two short programs test the statements on small examples, in exact arithmetic. The first one takes random centrally symmetric simplicial
+polytopes of dimension $3$ to $6$ and random central subspaces: generic ones, and ones that contain vertices or points in the relative interiors of faces. For $1578$ sections it computes the face numbers from the
+balanced sets and checks Theorems~\ref{t:main}, \ref{t:trans} and~\ref{t:lift} and Lemma~\ref{l:subset}. For $362$ of them it computes the face numbers a second time from the inequalities of the polytope.
+It also tests Theorem~\ref{t:line}. The second program takes random complexes with a free involution. It checks Theorem~\ref{t:simplicial}, Lemma~\ref{l:parity}, formula~\eqref{e:det}, the linear independence of the $u_I$ with $|I|=j$ and Proposition~\ref{p:weighted}. It includes
+complexes with $\omega^2\neq0$ that do not admit an equivariant map from the $2$-sphere. No violation was found. The programs are at
+\url{https://github.com/macklpgr/central-sections}.
+
+\section*{Contributions and use of AI}
+The mathematics was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, in Codex, found the theorems and their proofs and wrote the first draft. Claude Opus 5.6 checked the proofs again, rewrote the
+paper, replaced the equivariant map from a sphere in Theorem~\ref{t:simplicial} by the weaker condition $\omega^{d-1}\ne0$ with a new proof of Lemma~\ref{l:parity}, searched for earlier work and wrote the programs. No person has checked
+the proofs, and the paper has not been peer reviewed. Nothing here has been verified in a proof assistant.
+
+\begin{thebibliography}{99}\raggedright\small\setlength{\itemsep}{1pt plus 1pt}
+\bibitem{APP} K.~Adiprasito, S.~A.~Papadakis and V.~Petrotou, \emph{Anisotropy, biased pairings, and the Lefschetz property for pseudomanifolds and cycles}, preprint, \arx{2101.07245v3}.
+\bibitem{AK} S.~Avvakumov and R.~Karasev, \emph{Topological lower bounds on the sizes of simplicial complexes and simplicial sets}, Discrete Comput. Geom. (2026), \dto{10.1007/s00454-026-00823-z}; \arx{2110.03556v2}.
+\bibitem{BL} I.~B\'ar\'any and L.~Lov\'asz, \emph{Borsuk's theorem and the number of facets of centrally symmetric polytopes}, Acta Math. Acad. Sci. Hungar. \textbf{40} (1982), 323--329.
+\bibitem{BER} L.~J.~Billera, R.~Ehrenborg and M.~Readdy, \emph{The $c$-$2d$-index of oriented matroids}, J. Combin. Theory Ser. A \textbf{80} (1997), 79--105.
+\bibitem{CP} G.~R.~Chambers and E.~Portnoy, \emph{A note on Kalai's $3^d$ conjecture}, Electron. J. Combin. \textbf{33} (2026), no.~3, P3.24; \arx{2211.09215}.
+\bibitem{DLF} J.~A.~De Loera, E.~Fang, S.~Guo, J.~Lu, S.~Morales, Y.~Yao and H.~Zheng, \emph{A short certified proof of Kalai's $3^d$ conjecture in dimension five}, preprint, \arx{2612.32282v1}.
+\bibitem{Fan} K.~Fan, \emph{A generalization of Tucker's combinatorial lemma with topological applications}, Ann. of Math. \textbf{56} (1952), 431--437, \dto{10.2307/1969651}.
+\bibitem{Kalai} G.~Kalai, \emph{The number of faces of centrally-symmetric polytopes}, Graphs Combin. \textbf{5} (1989), 389--391, \dto{10.1007/BF01788696}.
+\bibitem{Kitamura} K.~Kitamura, \emph{Lean proof of Kalai's $3^d$ conjecture in dimension five}, manuscript and Lean formalization, October 2026, \url{https://github.com/KitaKen1/kalai-three-pow-five}.
+\bibitem{Lee} C.~W.~Lee, \emph{P.L.-spheres, convex polytopes, and stress}, Discrete Comput. Geom. \textbf{15} (1996), 389--421, \dto{10.1007/BF02711516}.
+\bibitem{PS} T.~Prescott and F.~E.~Su, \emph{A constructive proof of Ky Fan's generalization of Tucker's lemma}, J. Combin. Theory Ser. A \textbf{111} (2005), 257--265, \dto{10.1016/j.jcta.2004.12.005}.
+\bibitem{SWZ} R.~Sanyal, A.~Werner and G.~M.~Ziegler, \emph{On Kalai's conjectures concerning centrally symmetric polytopes}, Discrete Comput. Geom. \textbf{41} (2009), 183--198; \arx{0708.3661}.
+\bibitem{SW} R.~Sanyal and M.~Winter, \emph{Kalai's $3^d$ conjecture for unconditional and locally anti-blocking polytopes}, Proc. Amer. Math. Soc. \textbf{153} (2025), 279--290; \arx{2308.02909v3}.
+\bibitem{Stanley} R.~P.~Stanley, \emph{On the number of faces of centrally-symmetric simplicial polytopes}, Graphs Combin. \textbf{3} (1987), 55--66, \dto{10.1007/BF01788529}.
+\bibitem{WP} P.~Wu and Q.~Peng, \emph{Central hyperplane sections of Hanner polytopes and Kalai's $3^d$ conjecture}, preprint, 30 November 2026, \href{https://hexagonmath.org/2611.01416}{hexagon:2611.01416}.
+\end{thebibliography}
+\end{document}
